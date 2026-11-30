@@ -55,7 +55,7 @@
     <h2 id="h-sessions">Sessions by week</h2>
     <p class="note" id="n-sessions"></p>
     <div class="card chart" id="chart-sessions"></div>
-    <h2 id="h-exits">Exit-click sessions by week</h2>
+    <h2 id="h-exits">Exit clicks by week</h2>
     <p class="note" id="n-exits"></p>
     <div class="card chart" id="chart-exits"></div>
     <h2 id="h-clicks">Search clicks by week</h2>
@@ -68,7 +68,7 @@
     <p class="note" id="n-brands">Every URL under /sports-cards, rolled up by page, with the previous period next to each number. Click a page name to open its own view.</p>
     <div class="card tablewrap">
       <table class="grid" id="tbl-brands">
-        <thead><tr><th>Page</th><th class="num">Sessions</th><th class="num">Prev</th><th class="num">Change</th><th class="num">Exit-click sessions</th><th class="num">Prev</th><th class="num">Change</th><th class="num">Exit-click rate</th><th class="num">Search clicks</th><th class="num">Prev</th><th class="num">Change</th></tr></thead>
+        <thead><tr><th>Page</th><th class="num">Sessions</th><th class="num">Prev</th><th class="num">Change</th><th class="num">Exit clicks</th><th class="num">Prev</th><th class="num">Change</th><th class="num">Exit-click rate</th><th class="num">Search clicks</th><th class="num">Prev</th><th class="num">Change</th></tr></thead>
         <tbody id="brand-rows"></tbody>
       </table>
     </div>
@@ -81,10 +81,10 @@
 
   <section id="pages">
     <h2 id="h-pages">Landing pages by sessions</h2>
-    <p class="note" id="n-pages">Sessions that started on each page, with the exit-click sessions they produced. Pages with several query-string versions are combined. Scroll inside the table to see more.</p>
+    <p class="note" id="n-pages">Sessions that started on each page, with the exit clicks they produced. Pages with several query-string versions are combined. Scroll inside the table to see more.</p>
     <div class="card tablewrap short">
       <table class="grid" id="tbl-pages">
-        <thead><tr><th class="th-page">Page</th><th class="num">Sessions</th><th class="num">Prev</th><th class="num">Change</th><th class="num">Exit-click sessions</th><th class="num">Prev</th><th class="num">Change</th><th class="num">Exit-click rate</th></tr></thead>
+        <thead><tr><th class="th-page">Page</th><th class="num">Sessions</th><th class="num">Prev</th><th class="num">Change</th><th class="num">Exit clicks</th><th class="num">Prev</th><th class="num">Change</th><th class="num">Exit-click rate</th></tr></thead>
         <tbody id="page-rows"></tbody>
       </table>
     </div>
@@ -113,7 +113,7 @@
     <summary>Definitions and caveats</summary>
     <ul>
       <li><b>Sessions:</b> GA4 sessions from all channels whose landing page is <span id="def-scope">under /sports-cards/</span>. Nearly all of this traffic comes from search, so there is no separate organic figure.</li>
-      <li><b>Exit-click sessions:</b> the GA4 <code>exit_click_goal</code> key event, which GA4 counts once per session, credited to the page the session landed on. So the number is sessions that started on that page and included an exit click, not total clicks. It is a stand-in for conversions: it does not show whether the visitor then signed up or bought anything with the brand. <b>Exit-click rate</b> is exit-click sessions divided by sessions.</li>
+      <li><b>Exit clicks:</b> the GA4 <code>exit_click_goal</code> key event, credited to the page the session landed on. GA4 is set to count it once per session, so a visitor who clicks out several times in one session counts once. This matches the Key events column in GA4's Landing page report. It is a stand-in for conversions: it does not show whether the visitor then signed up or bought anything with the brand. <b>Exit-click rate</b> is exit clicks divided by sessions.</li>
       <li><b>Search clicks, impressions, position and click-through rate:</b> Google Search Console, web search only. Totals are the sum of the page rows, so they can differ slightly from the Search Console screen.</li>
       <li><b>Previous period:</b> the same number of days ending the day before your start date (<span id="def-prev">—</span>). Everything marked "Prev" and "Change" compares to it. "new" means there was nothing in the previous period, which is common for pages that launched recently.</li>
       <li><b>Pages:</b> each landing URL is matched to a page by its path (for example /sports-cards/apps is Apps, /sports-cards/trove is Trove). Anything under /sports-cards that matches no listed page appears under "Other /sports-cards pages", so the rows always add up to the All view. The page list lives in the project's config file, and new pages (promos, for example) are added there.</li>

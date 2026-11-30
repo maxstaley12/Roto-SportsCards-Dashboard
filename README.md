@@ -8,7 +8,7 @@ Built on the same pattern as the football and basketball dashboards: a small ser
 * **Views:** All /sports-cards, or one page (Hub, Apps, Underdog Rips, Rips by Triumph, PrizePicks Packs, Trove, Arena Club, Courtyard, Tilt Rips, Packz).
 * **Dates:** defaults to launch (Oct 16, 2026) through two days ago (Search Console lag), and the end moves forward by itself. Date pickers and quick ranges (since launch, 28 days, 3, 6, 12 months) change it.
 * **Comparison:** always the previous period, the same number of days ending the day before the chosen start.
-* **Conversion stand-in:** the GA4 `exit_click_goal` key event (counted once per session, credited to the landing page). Shown as exit-click sessions and exit-click rate (exit-click sessions / sessions).
+* **Conversion stand-in:** the GA4 `exit_click_goal` key event (counted once per session, credited to the landing page). Shown as exit clicks and exit-click rate (exit clicks / sessions).
 * **Traffic:** all channels. No separate organic figure, since nearly all of this traffic is search.
 * **Sections:** overview tiles, weekly (or daily, for ranges of 21 days or fewer) charts, a page comparison table with pies (All view), landing pages by sessions, top pages by search clicks, and top search queries.
 * A link keeps the view: `?scope=packz&start=2026-09-01&end=2026-11-16`. Links without dates keep following the default range.
@@ -41,7 +41,7 @@ Data is cached for 6 hours per date range (one fetch serves every page view). Ad
 
 ## Checking it against GA4
 
-For a range, the All view's Sessions and Exit-click sessions should equal GA4 sessions and key events `exit_click_goal`, filtered to landing page containing /sports-cards (template page excluded), all channels. Search clicks come from Search Console filtered to page URLs under /sports-cards/.
+For a range, the All view's Sessions and Exit clicks should equal GA4 sessions and key events `exit_click_goal`, filtered to landing page containing /sports-cards (template page excluded), all channels. Search clicks come from Search Console filtered to page URLs under /sports-cards/.
 Totals for search clicks are summed from page rows, so they can differ slightly from the Search Console screen.
 
 ## Local testing

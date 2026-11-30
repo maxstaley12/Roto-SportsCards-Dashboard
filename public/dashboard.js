@@ -51,7 +51,7 @@ function syncUrl() {
 // better: which direction is good. kind: how the change is shown (pct = % change, abs = points).
 const TILES = [
   { metric: 'Sessions', label: 'Sessions', fmt: 'int', better: 'up', kind: 'pct', lead: true },
-  { metric: 'Exit-click sessions', label: 'Exit-click sessions', fmt: 'int', better: 'up', kind: 'pct' },
+  { metric: 'Exit clicks', label: 'Exit clicks', fmt: 'int', better: 'up', kind: 'pct' },
   { metric: 'Exit-click rate', label: 'Exit-click rate', fmt: 'pct', better: 'up', kind: 'abs', unit: 'pts vs previous period' },
   { metric: 'Search clicks', label: 'Search clicks', fmt: 'int', better: 'up', kind: 'pct' },
   { metric: 'Search impressions', label: 'Search impressions', fmt: 'cmp', better: 'up', kind: 'pct' },
@@ -116,7 +116,7 @@ function fillLede() {
     ' and search clicks are ', b(pctText(c.change_pct)), ' vs the previous ' + DATA.days + ' days. Sessions with an exit click: ',
     b(NUM.int(x.current || 0)), ' vs ', b(NUM.int(x.previous || 0)), ' (' + (x.change_pct == null ? 'new' : pctText(x.change_pct)) + ').');
 }
-const CFG_EXIT = 'Exit-click sessions';
+const CFG_EXIT = 'Exit clicks';
 
 function fillText() {
   const w = DATA.window, cur = w.current, pv = w.previous, days = DATA.days;
@@ -129,7 +129,7 @@ function fillText() {
   setText('scope', rangeText(cur.start, cur.end) + ' vs the previous ' + days + ' days (' + rangeText(pv.start, pv.end) + ') · ' + (DATA.scope === 'all' ? 'every page under /sports-cards/' : S.name + ' (' + S.path + ')') + ' · GA4 + Search Console');
   setText('rangebox', days + (days === 1 ? ' day' : ' days'));
   setText('h-sessions', 'Sessions ' + per);
-  setText('h-exits', 'Exit-click sessions ' + per);
+  setText('h-exits', 'Exit clicks ' + per);
   setText('h-clicks', 'Search clicks ' + per);
   const last = (DATA.weekly || []).slice(-1)[0];
   const partial = unit === 'week' && last && last.days < 7 ? ' The last point covers only ' + last.days + (last.days === 1 ? ' day' : ' days') + ', so it will look low.' : '';
@@ -223,7 +223,7 @@ function drawCharts() {
   const per = DATA.weeklyUnit === 'day' ? 'day' : 'week';
   [
     ['chart-sessions', 'sessions', 'sessions_prev', 'Line chart of sessions per ' + per + ' to ' + S.name + ', this period against the previous period'],
-    ['chart-exits', 'exits', 'exits_prev', 'Line chart of exit-click sessions per ' + per + ' to ' + S.name + ', this period against the previous period'],
+    ['chart-exits', 'exits', 'exits_prev', 'Line chart of exit clicks per ' + per + ' to ' + S.name + ', this period against the previous period'],
     ['chart-clicks', 'clicks', 'clicks_prev', 'Line chart of search clicks per ' + per + ' to ' + S.name + ', this period against the previous period'],
   ].forEach(([id, cur, prev, label]) => { const e = el(id); if (e) periodChart(e, cur, prev, label); });
 }
@@ -280,7 +280,7 @@ function drawPies() {
   if (!p || DATA.scope !== 'all') return;
   const tot = (rows) => rows.reduce((a, r) => a + r.value, 0);
   drawPie(el('pie-sessions'), 'Sessions by page', p.sessions || [], tot(p.sessions || []), 'sessions');
-  drawPie(el('pie-exits'), 'Exit-click sessions by page', p.exits || [], tot(p.exits || []), 'exit-click sessions');
+  drawPie(el('pie-exits'), 'Exit clicks by page', p.exits || [], tot(p.exits || []), 'exit clicks');
 }
 
 // ---------- tables ----------
